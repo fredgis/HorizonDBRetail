@@ -8,9 +8,9 @@ What it does, all in the Fabric folder named by FABRIC_FOLDER_NAME (HorizonDemo 
 3. creates or updates one Fabric Python notebook per file in notebooks/, with that lakehouse
    attached as the default lakehouse.
 
-    python scripts/publish_fabric.py                      # publish
+    python scripts/publish_fabric.py                      # publish everything
     python scripts/publish_fabric.py --run                # publish, then run all notebooks
-    python scripts/publish_fabric.py --run 02_vector 11_pg_trgm
+    python scripts/publish_fabric.py 08_azure_cdc --run   # publish and run only the named ones
 """
 from __future__ import annotations
 
@@ -126,7 +126,7 @@ def fabric_notebook(path: Path, workspace: str, lakehouse_id: str) -> dict:
     return {"format": "ipynb", "parts": [{"path": "notebook-content.ipynb", "payload": payload, "payloadType": "InlineBase64"}]}
 
 
-def publish() -> tuple[str, dict]:
+def publish(only: list[str]) -> tuple[str, dict]:
     workspace = config.setting("FABRIC_WORKSPACE_ID", required=True)
     folder_id = ensure_folder(workspace)
     lakehouse_id = ensure_lakehouse(workspace, folder_id)
@@ -141,8 +141,12 @@ def publish() -> tuple[str, dict]:
     existing = {nb["displayName"]: nb["id"] for nb in list_all(f"/workspaces/{workspace}/notebooks")}
     ids = {}
     for path in sorted((ROOT / "notebooks").glob("*.ipynb")):
-        definition = fabric_notebook(path, workspace, lakehouse_id)
         name = path.stem
+        if only and name not in only:
+            if name in existing:
+                ids[name] = existing[name]
+            continue
+        definition = fabric_notebook(path, workspace, lakehouse_id)
         if name in existing:
             call("POST", f"/workspaces/{workspace}/notebooks/{existing[name]}/updateDefinition", {"definition": definition})
             ids[name] = existing[name]
@@ -183,7 +187,7 @@ def run(workspace: str, ids: dict, only: list[str]) -> bool:
 
 
 if __name__ == "__main__":
-    workspace_id, notebook_ids = publish()
+    selected = [a for a in sys.argv[1:] if not a.startswith("--")]
+    workspace_id, notebook_ids = publish(selected)
     if "--run" in sys.argv:
-        selected = [a for a in sys.argv[1:] if not a.startswith("--")]
         sys.exit(0 if run(workspace_id, notebook_ids, selected) else 1)
