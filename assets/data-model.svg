@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" aria-labelledby="title desc">
+<title id="title">HorizonDBRetail data model, keys only</title>
+<desc id="desc">Schema horizon_sample. orders references customers. order_lines references orders and products. support_tickets references customers, and optionally orders and products. Two side tables written by notebooks, ticket_embeddings and product_embeddings, hold vector(1536) columns, which are not mirrored to OneLake.</desc>
+<style>
+svg { --bg: #FFFFFF; --frame: #E3E7EE; --ink: #1F2A44; --muted: #5B6578; --edge: #6B7488; --warn: #B42318; --amber: #9A6212; --amber-line: #C98A2E; --db-fill: #1F2A44; --db-ink: #FFFFFF; --db-muted: #C9D1DE; --fabric-fill: #FDF4E3; --plain-fill: #FFFFFF; --plain-line: #9AA4B5; --head: #1F2A44; --table-line: #1F2A44; --body: #FFFFFF; --side-head: #EEF1F5; --side-ink: #1F2A44; --side-line: #9AA4B5; }
+@media (prefers-color-scheme: dark) { svg { --bg: #1F2A44; --frame: #2E3B5A; --ink: #FFFFFF; --muted: #C9D1DE; --edge: #9AA6BC; --warn: #FF8A80; --amber: #E3A33B; --amber-line: #E3A33B; --db-fill: #F2F4F8; --db-ink: #1F2A44; --db-muted: #4A5468; --fabric-fill: #46403A; --plain-fill: #26324D; --plain-line: #8E9AB0; --head: #3A4A6E; --table-line: #8E9AB0; --body: #26324D; --side-head: #2B3448; --side-ink: #E8ECF4; --side-line: #5F6B82; } }
+text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: var(--ink); }
+.mono { font-family: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace; }
+.card { fill: var(--bg); stroke: var(--frame); }
+.title { font-size: 16px; font-weight: 600; }
+.sub { font-size: 13px; fill: var(--muted); }
+.label { font-size: 13px; }
+.warn-text { fill: var(--warn); }
+.region { fill: none; stroke: var(--amber-line); stroke-width: 1.4; stroke-dasharray: 7 6; }
+.region-label { font-size: 13px; font-weight: 600; fill: var(--amber); }
+.box { stroke-width: 1.5; }
+.db .box { fill: var(--db-fill); stroke: var(--db-fill); }
+.db .title { fill: var(--db-ink); }
+.db .sub { fill: var(--db-muted); }
+.fabric .box { fill: var(--fabric-fill); stroke: var(--amber-line); }
+.plain .box { fill: var(--plain-fill); stroke: var(--plain-line); }
+.line { fill: none; stroke: var(--edge); stroke-width: 1.6; }
+.dashed { stroke-dasharray: 6 5; }
+.line.warn { stroke: var(--warn); }
+.tip { fill: var(--edge); }
+.tip.warn { fill: var(--warn); }
+.table-body { fill: var(--body); }
+.table-head { fill: var(--head); }
+.table-line { fill: none; stroke: var(--table-line); stroke-width: 1.5; }
+.table-name { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+.side .table-head { fill: var(--side-head); }
+.side .table-line { stroke: var(--side-line); }
+.side .table-name { fill: var(--side-ink); }
+.col { font-size: 13px; }
+.key { font-size: 12px; fill: var(--muted); }
+.vector { fill: var(--amber); }
+.legend { font-size: 13px; fill: var(--muted); }
+.glyph { fill: var(--side-head); stroke: var(--side-line); stroke-width: 1.2; }
+</style>
+<defs>
+  <marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0,1 L10,5 L0,9 z"/></marker>
+  <marker id="tip-warn" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="tip warn" d="M0,1 L10,5 L0,9 z"/></marker>
+</defs>
+<rect class="card" x="0.5" y="0.5" width="879" height="499" rx="12"/>
+<path class="line " d="M324,99 L302,99 Q294,99 294,91 L294,85 Q294,77 286,77 L264,77" marker-end="url(#tip)"/>
+<path class="line " d="M616,77 L556,77" marker-end="url(#tip)"/>
+<path class="line " d="M732,142 L732,200" marker-end="url(#tip)"/>
+<path class="line dashed" d="M440,200 L440,120" marker-end="url(#tip)"/>
+<path class="line dashed" d="M556,311 L578,311 Q586,311 586,303 L586,253 Q586,245 594,245 L616,245" marker-end="url(#tip)"/>
+<path class="line " d="M324,267 L156,267 Q148,267 148,259 L148,120" marker-end="url(#tip)"/>
+<path class="line " d="M440,380 L440,332" marker-end="url(#tip)"/>
+<path class="line " d="M732,380 L732,288" marker-end="url(#tip)"/>
+<g class="core">
+<rect class="table-body" x="32" y="32" width="232" height="88" rx="8"/>
+<path class="table-head" d="M32,40 Q32,32 40,32 H256 Q264,32 264,40 V66 H32 Z"/>
+<rect class="table-line" x="32" y="32" width="232" height="88" rx="8"/>
+<text class="table-name mono" x="46" y="54">customers</text>
+<text class="col mono" x="46" y="81.5">customer_id</text>
+<text class="key mono" x="250" y="81.5" text-anchor="end">&lt;pk&gt;</text>
+<text class="col mono" x="46" y="103.5">customer_name</text>
+<text class="key mono" x="250" y="103.5" text-anchor="end">&lt;ak&gt;</text>
+</g>
+<g class="core">
+<rect class="table-body" x="324" y="32" width="232" height="88" rx="8"/>
+<path class="table-head" d="M324,40 Q324,32 332,32 H548 Q556,32 556,40 V66 H324 Z"/>
+<rect class="table-line" x="324" y="32" width="232" height="88" rx="8"/>
+<text class="table-name mono" x="338" y="54">orders</text>
+<text class="col mono" x="338" y="81.5">order_id</text>
+<text class="key mono" x="542" y="81.5" text-anchor="end">&lt;pk&gt;</text>
+<text class="col mono" x="338" y="103.5">customer_id</text>
+<text class="key mono" x="542" y="103.5" text-anchor="end">&lt;fk&gt;</text>
+</g>
+<g class="core">
+<rect class="table-body" x="616" y="32" width="232" height="110" rx="8"/>
+<path class="table-head" d="M616,40 Q616,32 624,32 H840 Q848,32 848,40 V66 H616 Z"/>
+<rect class="table-line" x="616" y="32" width="232" height="110" rx="8"/>
+<text class="table-name mono" x="630" y="54">order_lines</text>
+<text class="col mono" x="630" y="81.5">order_id</text>
+<text class="key mono" x="834" y="81.5" text-anchor="end">&lt;pk,fk&gt;</text>
+<text class="col mono" x="630" y="103.5">line_number</text>
+<text class="key mono" x="834" y="103.5" text-anchor="end">&lt;pk&gt;</text>
+<text class="col mono" x="630" y="125.5">product_id</text>
+<text class="key mono" x="834" y="125.5" text-anchor="end">&lt;fk&gt;</text>
+</g>
+<g class="core">
+<rect class="table-body" x="324" y="200" width="232" height="132" rx="8"/>
+<path class="table-head" d="M324,208 Q324,200 332,200 H548 Q556,200 556,208 V234 H324 Z"/>
+<rect class="table-line" x="324" y="200" width="232" height="132" rx="8"/>
+<text class="table-name mono" x="338" y="222">support_tickets</text>
+<text class="col mono" x="338" y="249.5">ticket_id</text>
+<text class="key mono" x="542" y="249.5" text-anchor="end">&lt;pk&gt;</text>
+<text class="col mono" x="338" y="271.5">customer_id</text>
+<text class="key mono" x="542" y="271.5" text-anchor="end">&lt;fk&gt;</text>
+<text class="col mono" x="338" y="293.5">order_id</text>
+<text class="key mono" x="542" y="293.5" text-anchor="end">&lt;fk&gt; nullable</text>
+<text class="col mono" x="338" y="315.5">product_id</text>
+<text class="key mono" x="542" y="315.5" text-anchor="end">&lt;fk&gt; nullable</text>
+</g>
+<g class="core">
+<rect class="table-body" x="616" y="200" width="232" height="88" rx="8"/>
+<path class="table-head" d="M616,208 Q616,200 624,200 H840 Q848,200 848,208 V234 H616 Z"/>
+<rect class="table-line" x="616" y="200" width="232" height="88" rx="8"/>
+<text class="table-name mono" x="630" y="222">products</text>
+<text class="col mono" x="630" y="249.5">product_id</text>
+<text class="key mono" x="834" y="249.5" text-anchor="end">&lt;pk&gt;</text>
+<text class="col mono" x="630" y="271.5">sku</text>
+<text class="key mono" x="834" y="271.5" text-anchor="end">&lt;ak&gt;</text>
+</g>
+<g class="side">
+<rect class="table-body" x="324" y="380" width="232" height="88" rx="8"/>
+<path class="table-head" d="M324,388 Q324,380 332,380 H548 Q556,380 556,388 V414 H324 Z"/>
+<rect class="table-line" x="324" y="380" width="232" height="88" rx="8"/>
+<text class="table-name mono" x="338" y="402">ticket_embeddings</text>
+<text class="col mono" x="338" y="429.5">ticket_id</text>
+<text class="key mono" x="542" y="429.5" text-anchor="end">&lt;pk,fk&gt;</text>
+<text class="col mono" x="338" y="451.5">embedding</text>
+<text class="key mono vector" x="542" y="451.5" text-anchor="end">vector(1536)</text>
+</g>
+<g class="side">
+<rect class="table-body" x="616" y="380" width="232" height="88" rx="8"/>
+<path class="table-head" d="M616,388 Q616,380 624,380 H840 Q848,380 848,388 V414 H616 Z"/>
+<rect class="table-line" x="616" y="380" width="232" height="88" rx="8"/>
+<text class="table-name mono" x="630" y="402">product_embeddings</text>
+<text class="col mono" x="630" y="429.5">product_id</text>
+<text class="key mono" x="834" y="429.5" text-anchor="end">&lt;pk,fk&gt;</text>
+<text class="col mono" x="630" y="451.5">embedding</text>
+<text class="key mono vector" x="834" y="451.5" text-anchor="end">vector(1536)</text>
+</g>
+<path class="line " d="M32,376 L68,376" marker-end="url(#tip)"/>
+<text class="legend" x="80" y="380">foreign key to its parent</text>
+<path class="line dashed" d="M32,402 L68,402" marker-end="url(#tip)"/>
+<text class="legend" x="80" y="406">nullable foreign key</text>
+<rect class="glyph" x="32" y="421" width="36" height="14" rx="3"/>
+<text class="legend" x="80" y="432">side table, from a notebook</text>
+<text class="key mono vector" x="32" y="458">vector</text>
+<text class="legend" x="80" y="458">not mirrored to OneLake</text>
+</svg>

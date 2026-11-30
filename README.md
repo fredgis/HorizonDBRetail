@@ -89,6 +89,22 @@ Fabric HorizonDB preview, 29 and 30 November 2026. Some of this will be fixed by
 * **Creating the database with its schema in one REST call** is rejected (`PgSchemaRequestRejected`). Create it empty, then run the DDL.
 * **`vector` columns are not mirrored.** Keep embeddings in side tables if you want the main tables in OneLake.
 
+## Engine choice
+
+Fabric HorizonDB isn't the only place this shop could live. The deck in [`deck/`](deck/HorizonDB_Comparisons_Nov2026.pptx) puts it next to Fabric SQL database, Azure HorizonDB, Flexible Server, elastic clusters and Azure DocumentDB, with a source for every claim. It starts with this table (slide 3):
+
+| Workload | Service | Why |
+| --- | --- | --- |
+| Production database inside Fabric | Fabric SQL database | generally available, multi-user security, backups, Git and pipelines |
+| PostgreSQL experiments inside Fabric | **Fabric HorizonDB** (preview) | serverless, mirrored to OneLake, only the creator can connect for now |
+| Large, write-heavy PostgreSQL in one Azure region | Azure HorizonDB | up to 192 vCores on the writer, 128 TB, reader nodes without data copies |
+| Most PostgreSQL workloads, several regions, small budgets | PostgreSQL Flexible Server | every community version, cross-region replicas, Burstable tier |
+| Relational data that outgrows one machine | PostgreSQL elastic clusters | Citus spreads tables and writes across nodes |
+| Applications written for MongoDB | Azure DocumentDB | MongoDB protocol on PostgreSQL, sharding without downtime |
+| JSON documents inside Fabric | Cosmos DB in Fabric | NoSQL API, mirrored to OneLake |
+
+After that: one architecture slide per service (5 to 10), head-to-head comparisons (12 to 16), scaling and sharding (18 and 19), and which extension exists on which service (37 to 39). GitHub can't preview a .pptx, so download it, or rebuild it with `cd deck && npm install && npm run build`.
+
 ## Sign-in, in two lines
 
 * **Fabric token** (Power BI audience): the PostgreSQL password, the Fabric REST API, and what `pg_fabric_fdw` passes on to read OneLake.
@@ -98,30 +114,17 @@ In Fabric both come from `notebookutils`, on your laptop from the Azure CLI. [`h
 
 ## How it fits together
 
-```text
-                 Fabric token                        azure_cdc
-  notebook    ------------------->  HorizonDB    ------------------>  OneLake mirror
-  (Fabric or                        PostgreSQL 17                     Delta tables
-  your laptop)                          ^                                  |
-      |                                 |  pg_fabric_fdw                   v
-      |                                 +-------------------------> SQL analytics endpoint
-      |   Cognitive Services token
-      +-------------------------->  Foundry: gpt-6-luna, text-embedding-3-large, Decision-1.1
-```
+![Notebooks sign in to Fabric HorizonDB with a Fabric token and to Microsoft Foundry with a Cognitive Services token. azure_cdc mirrors the database to OneLake, and pg_fabric_fdw reads it back through the SQL analytics endpoint.](assets/architecture.svg)
+
+Each arrow starts at the caller. The red dashed one is the path we couldn't use: `azure_ai` needs an API key for models you register yourself, and our tenant blocks keys.
 
 ## The data
 
 A bike shop with a couple of dozen customers, 16 products, a few hundred orders and as many support tickets as you care to generate. Company names are Microsoft's fictitious brands.
 
-```text
-  customers --< orders --< order_lines >-- products
-      |            :                          :
-      +-------< support_tickets >.............+
+![Data model, keys only: customers, orders, order_lines, products and support_tickets, plus two embedding side tables.](assets/data-model.svg)
 
-  --<  one to many      :  optional link
-```
-
-Two views sit on top (`customer_revenue`, `product_sales`), and the notebooks write their results to side tables (`product_embeddings`, `ticket_triage` and friends). The full physical model, with types, keys and indexes, is slide 22 of the deck.
+Two views sit on top (`customer_revenue`, `product_sales`). Notebooks 05, 06 and 12 add more side tables: `product_pitches`, `ticket_insights`, `daily_revenue`, `refresh_log`, `ticket_triage`. Slide 22 of the deck shows the four core tables and the views with every column, type and index.
 
 ## What's in the box
 
@@ -130,9 +133,8 @@ horizondb_retail/   settings, Entra tokens, PostgreSQL connection, data generato
 scripts/            provision.py, load_data.py, publish_fabric.py
 notebooks/          01 to 12, committed without outputs
 deck/               41-slide comparison deck (pptx) and the script that builds it
+assets/             banner and diagrams; python assets/diagrams.py redraws the diagrams
 ```
-
-The deck puts Fabric HorizonDB next to Fabric SQL database, Azure HorizonDB, Azure Database for PostgreSQL (Flexible Server and elastic clusters) and Azure DocumentDB, with a source link for every claim. Rebuild it with `cd deck && npm install && npm run build`.
 
 ## Contributing
 

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="910" height="440" viewBox="0 0 910 440" role="img" aria-labelledby="title desc">
+<title id="title">How HorizonDBRetail fits together</title>
+<desc id="desc">Notebooks, in Fabric or in Jupyter, sign in to Fabric HorizonDB with a Fabric token and to Microsoft Foundry with a Cognitive Services token. In Fabric they load the helper package and .env from the HorizonRetailLake lakehouse. azure_cdc mirrors the database to OneLake, the SQL analytics endpoint reads the mirror, and pg_fabric_fdw queries that endpoint from PostgreSQL. A red dashed line from the database to Foundry marks azure_ai, which needs an API key.</desc>
+<style>
+svg { --bg: #FFFFFF; --frame: #E3E7EE; --ink: #1F2A44; --muted: #5B6578; --edge: #6B7488; --warn: #B42318; --amber: #9A6212; --amber-line: #C98A2E; --db-fill: #1F2A44; --db-ink: #FFFFFF; --db-muted: #C9D1DE; --fabric-fill: #FDF4E3; --plain-fill: #FFFFFF; --plain-line: #9AA4B5; --head: #1F2A44; --table-line: #1F2A44; --body: #FFFFFF; --side-head: #EEF1F5; --side-ink: #1F2A44; --side-line: #9AA4B5; }
+@media (prefers-color-scheme: dark) { svg { --bg: #1F2A44; --frame: #2E3B5A; --ink: #FFFFFF; --muted: #C9D1DE; --edge: #9AA6BC; --warn: #FF8A80; --amber: #E3A33B; --amber-line: #E3A33B; --db-fill: #F2F4F8; --db-ink: #1F2A44; --db-muted: #4A5468; --fabric-fill: #46403A; --plain-fill: #26324D; --plain-line: #8E9AB0; --head: #3A4A6E; --table-line: #8E9AB0; --body: #26324D; --side-head: #2B3448; --side-ink: #E8ECF4; --side-line: #5F6B82; } }
+text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: var(--ink); }
+.mono { font-family: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace; }
+.card { fill: var(--bg); stroke: var(--frame); }
+.title { font-size: 16px; font-weight: 600; }
+.sub { font-size: 13px; fill: var(--muted); }
+.label { font-size: 13px; }
+.warn-text { fill: var(--warn); }
+.region { fill: none; stroke: var(--amber-line); stroke-width: 1.4; stroke-dasharray: 7 6; }
+.region-label { font-size: 13px; font-weight: 600; fill: var(--amber); }
+.box { stroke-width: 1.5; }
+.db .box { fill: var(--db-fill); stroke: var(--db-fill); }
+.db .title { fill: var(--db-ink); }
+.db .sub { fill: var(--db-muted); }
+.fabric .box { fill: var(--fabric-fill); stroke: var(--amber-line); }
+.plain .box { fill: var(--plain-fill); stroke: var(--plain-line); }
+.line { fill: none; stroke: var(--edge); stroke-width: 1.6; }
+.dashed { stroke-dasharray: 6 5; }
+.line.warn { stroke: var(--warn); }
+.tip { fill: var(--edge); }
+.tip.warn { fill: var(--warn); }
+.table-body { fill: var(--body); }
+.table-head { fill: var(--head); }
+.table-line { fill: none; stroke: var(--table-line); stroke-width: 1.5; }
+.table-name { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+.side .table-head { fill: var(--side-head); }
+.side .table-line { stroke: var(--side-line); }
+.side .table-name { fill: var(--side-ink); }
+.col { font-size: 13px; }
+.key { font-size: 12px; fill: var(--muted); }
+.vector { fill: var(--amber); }
+.legend { font-size: 13px; fill: var(--muted); }
+.glyph { fill: var(--side-head); stroke: var(--side-line); stroke-width: 1.2; }
+</style>
+<defs>
+  <marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0,1 L10,5 L0,9 z"/></marker>
+  <marker id="tip-warn" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="tip warn" d="M0,1 L10,5 L0,9 z"/></marker>
+</defs>
+<rect class="card" x="0.5" y="0.5" width="909" height="439" rx="12"/>
+<rect class="region" x="16" y="134" width="878" height="290" rx="14"/>
+<text class="region-label" x="882" y="154" text-anchor="end">Fabric workspace, folder HorizonDemo</text>
+<path class="line " d="M250,215 L370,215" marker-end="url(#tip)"/>
+<path class="line " d="M145,180 L145,70 Q145,62 153,62 L400,62" marker-end="url(#tip)"/>
+<path class="line dashed warn" d="M475,180 L475,104" marker-end="url(#tip-warn)"/>
+<path class="line dashed" d="M580,215 L680,215" marker-end="url(#tip)"/>
+<path class="line " d="M775,250 L775,330" marker-end="url(#tip)"/>
+<path class="line " d="M475,250 L475,357 Q475,365 483,365 L680,365" marker-end="url(#tip)"/>
+<path class="line dashed" d="M145,330 L145,250" marker-end="url(#tip)"/>
+<g class="plain">
+<rect class="box" x="400" y="20" width="300" height="84" rx="10"/>
+<text class="title" x="550" y="49.6" text-anchor="middle">Microsoft Foundry</text>
+<text class="sub mono" x="550" y="67.5" text-anchor="middle">gpt-6-luna, text-embedding-3-large</text>
+<text class="sub mono" x="550" y="85.5" text-anchor="middle">Decision-1.1</text>
+</g>
+<g class="plain">
+<rect class="box" x="40" y="180" width="210" height="70" rx="10"/>
+<text class="title" x="145" y="211.6" text-anchor="middle">12 notebooks</text>
+<text class="sub" x="145" y="229.6" text-anchor="middle">in Fabric or in Jupyter</text>
+</g>
+<g class="db">
+<rect class="box" x="370" y="180" width="210" height="70" rx="10"/>
+<text class="title" x="475" y="211.6" text-anchor="middle">Fabric HorizonDB</text>
+<text class="sub" x="475" y="229.6" text-anchor="middle">PostgreSQL 17</text>
+</g>
+<g class="fabric">
+<rect class="box" x="680" y="180" width="190" height="70" rx="10"/>
+<text class="title" x="775" y="211.6" text-anchor="middle">OneLake mirror</text>
+<text class="sub" x="775" y="229.6" text-anchor="middle">Delta tables</text>
+</g>
+<g class="fabric">
+<rect class="box" x="40" y="330" width="210" height="70" rx="10"/>
+<text class="title" x="145" y="361.6" text-anchor="middle">HorizonRetailLake</text>
+<text class="sub" x="145" y="379.6" text-anchor="middle">lakehouse</text>
+</g>
+<g class="fabric">
+<rect class="box" x="680" y="330" width="190" height="70" rx="10"/>
+<text class="title" x="775" y="360.6" text-anchor="middle">SQL analytics</text>
+<text class="title" x="775" y="380.6" text-anchor="middle">endpoint</text>
+</g>
+<text class="label" x="310" y="207" text-anchor="middle"><tspan>Fabric token</tspan></text>
+<text class="label" x="272" y="54" text-anchor="middle"><tspan>Cognitive Services token</tspan></text>
+<text class="label warn-text" x="465" y="160" text-anchor="end"><tspan class="mono">azure_ai</tspan><tspan> needs an API key</tspan></text>
+<text class="label" x="630" y="207" text-anchor="middle"><tspan class="mono">azure_cdc</tspan></text>
+<text class="label" x="577" y="357" text-anchor="middle"><tspan class="mono">pg_fabric_fdw</tspan></text>
+<text class="label" x="155" y="294" text-anchor="start"><tspan>package + .env</tspan></text>
+</svg>
