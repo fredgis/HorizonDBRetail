@@ -28,7 +28,7 @@ DESCRIPTION = "Fabric HorizonDB sample: horizon_sample schema (customers, produc
 
 
 def headers() -> dict:
-    return {"Authorization": f"Bearer {auth.token(auth.FABRIC_SCOPE)}", "Content-Type": "application/json"}
+    return {"Authorization": f"Bearer {auth.token(auth.FABRIC)}", "Content-Type": "application/json"}
 
 
 def fail(resp: requests.Response, what: str) -> None:

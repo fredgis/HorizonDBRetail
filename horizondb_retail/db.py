@@ -8,19 +8,17 @@ import psycopg
 from . import auth, config
 
 
-def connect(autocommit: bool = False, application_name: str = "horizondb-retail",
-            scope: str = auth.POSTGRES_SCOPE) -> psycopg.Connection:
-    """Open a connection as the signed-in user.
+def connect(autocommit: bool = False, application_name: str = "horizondb-retail") -> psycopg.Connection:
+    """Open a connection as the signed-in user, locally or in a Fabric notebook.
 
-    Fabric HorizonDB accepts the database creator's Entra token as the password. The usual
-    audience is https://ossrdbms-aad.database.windows.net. Queries through pg_fabric_fdw reuse
-    the session token to read Fabric, so they need a Power BI audience token instead:
-    connect(scope=auth.FABRIC_DATA_SCOPE).
+    The password is a Fabric token (Power BI audience). Fabric HorizonDB accepts it, and
+    pg_fabric_fdw reuses it to read the mirrored tables, so this one connection covers every
+    notebook. Only the database creator can connect during the preview.
     """
     host = config.setting("HORIZONDB_HOST", required=True)
     last_error = None
     for attempt in range(3):
-        access_token = auth.token(scope)
+        access_token = auth.token(auth.FABRIC)
         try:
             return psycopg.connect(
                 host=host,

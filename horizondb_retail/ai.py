@@ -24,7 +24,7 @@ def _endpoint() -> str:
 def openai_client() -> OpenAI:
     """OpenAI client for the Foundry v1 endpoint, authenticated with an Entra token."""
     base_url = f"{_endpoint()}/openai/v1"
-    provider = auth.token_provider(auth.AI_SCOPE)
+    provider = auth.token_provider(auth.AI)
     # Recent openai versions accept a callable and refresh the token on each request.
     if "Callable" in str(inspect.signature(OpenAI.__init__).parameters["api_key"].annotation):
         return OpenAI(base_url=base_url, api_key=provider)
@@ -74,7 +74,7 @@ def decision(states: Iterable[str], questions: dict[str, str]) -> list[dict[str,
 
     results = []
     with TypeSafeClient(
-        api_key=auth.token(auth.AI_SCOPE),
+        api_key=auth.token(auth.AI),
         base_url=f"{_endpoint()}/providers/microsoft",
         model=config.DECISION_DEPLOYMENT,
         timeout=60,

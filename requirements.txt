@@ -1,8 +1,7 @@
 psycopg[binary]>=3.2
-azure-identity>=1.19
+azure-identity>=1.17
 requests>=2.32
-python-dotenv>=1.0
-openai>=1.60
+openai>=1.66
 typesafe-sdk>=0.7.5
-pandas>=2.2
+pandas>=2.1
 ipykernel>=6.29

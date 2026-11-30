@@ -6,8 +6,8 @@ Please do not open a public issue for a security problem. Use **Security > Repor
 
 ## How the samples handle credentials
 
-* Every call uses Microsoft Entra ID: the Azure CLI session first, then the `DefaultAzureCredential` chain. There is no password and no API key in the code.
-* Settings come from `.env`, which `.gitignore` excludes. `.env.example` only holds placeholders.
+* Every call uses Microsoft Entra ID: `notebookutils` inside Fabric, the Azure CLI session (then the `DefaultAzureCredential` chain) on your machine. There is no password and no API key in the code.
+* Settings come from `.env`, which `.gitignore` excludes. `.env.example` only holds placeholders. `scripts/publish_fabric.py` copies the Fabric and Foundry settings (host names, deployment names, no secret) to `Files/.env` in your own lakehouse.
 * Tokens are requested per call and never printed or stored.
 * Notebooks are committed without outputs, because outputs can show host names and user names.
 
