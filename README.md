@@ -91,7 +91,13 @@ Fabric HorizonDB preview, 29 and 30 November 2026. Some of this will be fixed by
 
 ## Engine choice
 
-Fabric HorizonDB isn't the only place this shop could live. The deck in [`deck/`](deck/HorizonDB_Comparisons_Nov2026.pptx) puts it next to Fabric SQL database, Azure HorizonDB, Flexible Server, elastic clusters and Azure DocumentDB, with a source for every claim. It starts with this table (slide 3):
+Fabric HorizonDB isn't the only place this shop could live. The deck in [`deck/`](deck/HorizonDB_Comparisons_Nov2026.pptx) puts it next to Fabric SQL database, Azure HorizonDB, Flexible Server, elastic clusters and Azure DocumentDB, with a source for every claim.
+
+<a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Ffredgis%2FHorizonDBRetail%2Fmain%2Fdeck%2FHorizonDB_Comparisons_Nov2026.pptx"><img src="assets/deck-preview.png" alt="Six slides from the comparison deck. Click to open all 41 in PowerPoint for the web." width="100%"></a>
+
+**[Flip through all 41 slides in your browser](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Ffredgis%2FHorizonDBRetail%2Fmain%2Fdeck%2FHorizonDB_Comparisons_Nov2026.pptx)** with PowerPoint for the web, nothing to install. Or [download the .pptx](deck/HorizonDB_Comparisons_Nov2026.pptx).
+
+The deck starts with this table (slide 3):
 
 | Workload | Service | Why |
 | --- | --- | --- |
@@ -103,7 +109,7 @@ Fabric HorizonDB isn't the only place this shop could live. The deck in [`deck/`
 | Applications written for MongoDB | Azure DocumentDB | MongoDB protocol on PostgreSQL, sharding without downtime |
 | JSON documents inside Fabric | Cosmos DB in Fabric | NoSQL API, mirrored to OneLake |
 
-After that: one architecture slide per service (5 to 10), head-to-head comparisons (12 to 16), scaling and sharding (18 and 19), and which extension exists on which service (37 to 39). GitHub can't preview a .pptx, so download it, or rebuild it with `cd deck && npm install && npm run build`.
+After that: one architecture slide per service (5 to 10), head-to-head comparisons (12 to 16), scaling and sharding (18 and 19), and which extension exists on which service (37 to 39). To rebuild it: `cd deck && npm install && npm run build`.
 
 ## Sign-in, in two lines
 
@@ -133,7 +139,7 @@ horizondb_retail/   settings, Entra tokens, PostgreSQL connection, data generato
 scripts/            provision.py, load_data.py, publish_fabric.py
 notebooks/          01 to 12, committed without outputs
 deck/               41-slide comparison deck (pptx) and the script that builds it
-assets/             banner and diagrams; python assets/diagrams.py redraws the diagrams
+assets/             banner, diagrams, deck preview; python assets/diagrams.py redraws the diagrams
 ```
 
 ## Contributing
