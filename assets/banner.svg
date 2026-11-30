@@ -1,19 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="200" viewBox="0 0 1280 200" role="img" aria-labelledby="title desc">
   <title id="title">HorizonDBRetail</title>
-  <desc id="desc">Fabric HorizonDB samples: one notebook per PostgreSQL extension. A sun rises over a horizon line on the right.</desc>
-  <rect width="1280" height="320" rx="14" fill="#1F2A44"/>
+  <desc id="desc">Every Fabric HorizonDB extension, tried in one notebook each. A sun sits on a horizon line on the right.</desc>
+  <rect width="1280" height="200" rx="12" fill="#1F2A44"/>
 
-  <!-- Horizon motif: the sun sits on the horizon, its reflection fades below. -->
+  <!-- The horizon: one amber line and a half sun, a nod to the HorizonDB name. -->
   <clipPath id="sky">
-    <rect x="0" y="0" width="1280" height="236"/>
+    <rect x="0" y="0" width="1280" height="150"/>
   </clipPath>
-  <circle cx="1068" cy="236" r="92" fill="#E3A33B" clip-path="url(#sky)"/>
-  <line x1="880" y1="236" x2="1256" y2="236" stroke="#E3A33B" stroke-width="3" stroke-linecap="round"/>
-  <rect x="1000" y="252" width="136" height="6" rx="3" fill="#E3A33B" opacity="0.75"/>
-  <rect x="1024" y="270" width="88" height="6" rx="3" fill="#E3A33B" opacity="0.5"/>
-  <rect x="1046" y="288" width="44" height="6" rx="3" fill="#E3A33B" opacity="0.3"/>
+  <circle cx="1100" cy="150" r="62" fill="#E3A33B" clip-path="url(#sky)"/>
+  <line x1="960" y1="150" x2="1240" y2="150" stroke="#E3A33B" stroke-width="3" stroke-linecap="round"/>
+  <rect x="1056" y="162" width="88" height="5" rx="2.5" fill="#E3A33B" opacity="0.6"/>
+  <rect x="1078" y="176" width="44" height="5" rx="2.5" fill="#E3A33B" opacity="0.3"/>
 
-  <text x="72" y="132" fill="#FFFFFF" font-family="Segoe UI Semibold, Segoe UI, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="64">HorizonDBRetail</text>
-  <text x="74" y="184" fill="#C9D1DE" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="26">PostgreSQL in Microsoft Fabric, one notebook per extension</text>
-  <text x="74" y="240" fill="#E3A33B" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="20">10 extensions, 12 notebooks, 1 retail database, all with Entra ID</text>
+  <text x="64" y="96" fill="#FFFFFF" font-family="Segoe UI Semibold, Segoe UI, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="54">HorizonDBRetail</text>
+  <text x="66" y="140" fill="#C9D1DE" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="22">Every Fabric HorizonDB extension, tried in one notebook each</text>
 </svg>
