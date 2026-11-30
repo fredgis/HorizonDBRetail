@@ -1,0 +1,11 @@
+{
+  "name": "horizondb-retail-deck",
+  "private": true,
+  "description": "Builds the HorizonDB comparison deck with pptxgenjs",
+  "scripts": {
+    "build": "node build_deck.js"
+  },
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}
